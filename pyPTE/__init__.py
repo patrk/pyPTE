@@ -12,7 +12,7 @@ from pyPTE.stats import (
     surrogates_needed,
 )
 
-__version__ = "1.15.0"
+__version__ = "1.16.0"
 
 __all__ = [
     "PTE",
