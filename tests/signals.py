@@ -58,3 +58,30 @@ def mixed_pair(n=30000, seed=0):
 def band_pass(data, low=8.0, high=12.0):
     sos = butter(4, [low, high], btype="band", fs=FS, output="sos")
     return sosfiltfilt(sos, data, axis=1)
+
+
+def phase_chain(rng, n, *, strength=4.0, lag=10, noise=1.0):
+    """Delayed phase oscillators in a chain, 0 -> 1 -> 2 -> ..., observed noisily.
+
+    Kuramoto dynamics rather than delayed copies, so each node's phase is its
+    own and a downstream node learns about upstream ones only through the chain,
+    which is what a conditional measure should be able to see. Three nodes
+    unless `strength` is a list of per-hop strengths.
+    """
+    if np.ndim(strength) == 0:
+        strengths = np.full(2, float(strength))
+    else:
+        strengths = np.asarray(strength, dtype=float)
+    m = strengths.size + 1
+    dt = 1.0 / FS
+    burn = int(FS)
+    theta = np.empty((burn + n + lag, m))
+    theta[: lag + 1] = rng.uniform(0.0, 2 * np.pi, m)
+    kicks = 0.4 * np.sqrt(dt) * rng.standard_normal((burn + n + lag, m))
+    omega = 2 * np.pi * 10.0
+    for t in range(lag, burn + n + lag - 1):
+        drive = np.zeros(m)
+        drive[1:] = strengths * np.sin(theta[t - lag, :-1] - theta[t, 1:])
+        theta[t + 1] = theta[t] + (omega + drive) * dt + kicks[t]
+    signal = np.sin(theta[burn + lag :]).T
+    return band_pass(signal + noise * rng.standard_normal(signal.shape))

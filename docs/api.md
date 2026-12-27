@@ -14,6 +14,13 @@
 .. autofunction:: pyPTE.core.pyPTE.get_bincount_auto
 ```
 
+## Direct connections (experimental)
+
+```{eval-rst}
+.. autofunction:: pyPTE.conditional_PTE
+.. autofunction:: pyPTE.conditional.conditional_bincount
+```
+
 ## Significance
 
 ```{eval-rst}
@@ -31,6 +38,7 @@
 .. autoclass:: pyPTE.SignificanceResult
 .. autoclass:: pyPTE.GroupResult
 .. autoclass:: pyPTE.ClusterResult
+.. autoclass:: pyPTE.ConditionalResult
 ```
 
 ## Adapters
