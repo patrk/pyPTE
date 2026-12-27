@@ -61,6 +61,7 @@ tutorial/index
 guide/how-it-works
 guide/analysis
 guide/pitfalls
+guide/direct
 examples/index
 examples_overview
 api

@@ -1,3 +1,4 @@
+from pyPTE.conditional import ConditionalResult, conditional_PTE
 from pyPTE.core.pyPTE import PTE, PTE_segments
 from pyPTE.stats import (
     ClusterResult,
@@ -16,6 +17,8 @@ __version__ = "1.15.0"
 __all__ = [
     "PTE",
     "PTE_segments",
+    "ConditionalResult",
+    "conditional_PTE",
     "ClusterResult",
     "GroupResult",
     "SignificanceResult",
