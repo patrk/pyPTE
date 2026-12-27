@@ -45,7 +45,7 @@ Homepage = "https://github.com/patrk/pyPTE"
 Documentation = "https://patrk.github.io/pyPTE"
 Repository = "https://github.com/patrk/pyPTE"
 Issues = "https://github.com/patrk/pyPTE/issues"
-Changelog = "https://github.com/patrk/pyPTE/releases"
+Changelog = "https://github.com/patrk/pyPTE/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 # kept apart from dev so the minimum-versions CI job installs only what the
@@ -145,3 +145,9 @@ match = "main"
 
 [tool.semantic_release.publish]
 upload_to_vcs_release = true
+
+[tool.semantic_release.changelog]
+# each release inserts its section below the "<!-- version list -->" line in
+# CHANGELOG.md; without that line the file is silently left as it was
+mode = "update"
+exclude_commit_patterns = ['''^\d+\.\d+\.\d+$''', '''^Merge ''', '''^Bump ''']
