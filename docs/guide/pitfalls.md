@@ -104,8 +104,10 @@ realisations went from finding nothing to finding every edge the right way
 round somewhere between 15 and 60 s, and the two- and three-hop paths became
 significant with the edges: precision was 0.5 at 15 s and a third from then
 on. A significant dPTE identifies a directed path, not an edge; separating the
-two needs a conditional measure
-([#87](https://github.com/patrk/pyPTE/issues/87)).
+two needs a conditional measure. The experimental `conditional_PTE` is one
+([Direct or indirect?](direct.md)): it screens a chain's indirect pair when
+the middle channel is clean, but not when the middle channel is the noisy
+one.
 
 → [`epoched_analysis.py`](https://github.com/patrk/pyPTE/blob/main/examples/epoched_analysis.py),
 [`neural_mass_network.py`](https://github.com/patrk/pyPTE/blob/main/examples/neural_mass_network.py)
