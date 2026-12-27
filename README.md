@@ -22,7 +22,9 @@ coupling lag is more than a small fraction of a cycle;
 [where the direction breaks](https://patrk.github.io/pyPTE/guide/pitfalls.html#where-the-direction-breaks)
 has the numbers.
 Which connections are *direct* is not recoverable from a bivariate measure, and [what can fool it](https://patrk.github.io/pyPTE/guide/pitfalls.html)
-shows exactly how that fails, with numbers. Every claim below is produced by a
+shows exactly how that fails, with numbers; the experimental
+[`conditional_PTE`](https://patrk.github.io/pyPTE/guide/direct.html) helps
+when the channel in the middle is clean. Every claim below is produced by a
 script in [`examples/`](examples/) that asserts its own result. The docs build
 runs every example except the TVB one in quick mode on each pull request and
 fails if an assertion does, so if something here stops being true, the build
