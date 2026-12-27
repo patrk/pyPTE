@@ -16,8 +16,9 @@ written to `examples/figures/`. The docs build runs every example except
 below are from full runs.
 
 Signal-to-noise ratios below are in-band, as power, after the band-pass
-filter. The Kuramoto, Jansen-Rit and TVB models add their noise inside the
-dynamics and none on the measurement, so no such ratio applies to them.
+filter. `kuramoto_network`, `neural_mass_network` and `tvb_connectome` add
+their noise inside the dynamics and none on the measurement, so no such ratio
+applies to them.
 
 ## Suggested order
 
@@ -108,7 +109,18 @@ dPTE rises with path length at this per-hop lag, so ranking pairs by it
 returns close to the inverse of the true network. pyPTE recovers the flow,
 not the wiring.
 
-### 6. `tvb_connectome.py` — the same question on real anatomy
+### 6. `breakdown_map.py` — where the direction breaks
+
+Delayed Kuramoto pairs coupled A → B, with measurement noise, swept one
+condition at a time: an SNR gap between independent channels, equal SNR on
+both, a noisier driver, instantaneous mixing, and coupling back from B. Plain
+dPTE reads 0.56 between independent channels at SNR 17 and 8, and a coupling
+backwards once its driver drops to SNR 4; time reversal cancels the gap and keeps the true
+sign down to a driver SNR of 2. Equal low SNR fades the coupling towards 0.5
+without reversing it, mixing alone makes no time-reversed direction, and
+equal coupling both ways reads 0.5.
+
+### 7. `tvb_connectome.py` — the same question on real anatomy
 
 Everything above builds its own ground truth. This one uses The Virtual Brain's
 bundled 76-region connectome, derived from tract-tracing rather than diffusion

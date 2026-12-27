@@ -171,8 +171,8 @@ What it shows:
   earlier versions of this table, every method found the equal-noise
   coupling in 20 recordings of 20.
 
-Where PTE's direction is reliable is mapped in
-[#85](https://github.com/patrk/pyPTE/issues/85).
+Where the direction itself breaks, condition by condition, is mapped in
+[what can fool it](pitfalls.md).
 
 - **Enough segments.** Wilcoxon over n segments cannot give a p-value below
   2 / 2ⁿ, and Benjamini-Hochberg over P pairs needs α / P, so n must be at

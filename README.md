@@ -18,7 +18,9 @@ appears:
 Direction is reliable once the data are band-passed to the rhythm, binned
 finely enough for how tightly the channels lock (the default for segments and
 epochs), checked with time reversal, and clean enough in band, and the
-coupling lag is more than a small fraction of a cycle; [#85](https://github.com/patrk/pyPTE/issues/85) maps where it breaks.
+coupling lag is more than a small fraction of a cycle;
+[where the direction breaks](https://patrk.github.io/pyPTE/guide/pitfalls.html#where-the-direction-breaks)
+has the numbers.
 Which connections are *direct* is not recoverable from a bivariate measure, and [what can fool it](https://patrk.github.io/pyPTE/guide/pitfalls.html)
 shows exactly how that fails, with numbers. Every claim below is produced by a
 script in [`examples/`](examples/) that asserts its own result. The docs build
