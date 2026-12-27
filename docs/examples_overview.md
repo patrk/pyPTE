@@ -20,6 +20,7 @@ uv run python -m examples.two_node_coupling      # add --quick for a faster run
 | [`neural_mass_network`](https://github.com/patrk/pyPTE/blob/main/examples/neural_mass_network.py) | recording length, and why indirect paths come with the edges, on Jansen-Rit columns |
 | [`significance_testing`](https://github.com/patrk/pyPTE/blob/main/examples/significance_testing.py) | what a surrogate test does, drawn out |
 | [`epoched_analysis`](https://github.com/patrk/pyPTE/blob/main/examples/epoched_analysis.py) | full epoched two-condition pipeline |
+| [`breakdown_map`](https://github.com/patrk/pyPTE/blob/main/examples/breakdown_map.py) | where the direction breaks: SNR gap, low SNR, noisy driver, mixing, coupling both ways |
 | [`tvb_connectome`](https://github.com/patrk/pyPTE/blob/main/examples/tvb_connectome.py) | a real directed connectome, where recovery mostly fails |
 
 See [`examples/README.md`](https://github.com/patrk/pyPTE/blob/main/examples/README.md) for details.

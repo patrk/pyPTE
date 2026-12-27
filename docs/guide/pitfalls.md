@@ -6,6 +6,46 @@ The rest come from the simulations summarised in
 or from short simulations described next to them. "SNR" is the in-band
 signal-to-noise ratio, as power, after the band-pass filter.
 
+## Where the direction breaks
+
+One model, one thing varied at a time: delayed Kuramoto oscillators coupled
+A → B with a 12-sample lag at 250 Hz, measurement noise added, band-passed
+to 8–12 Hz, `binning="locking"`, 20 pairs of 120 s per cell. Mean dPTE[A → B],
+plain / time-reversed:
+
+| condition | | | | |
+|---|---|---|---|---|
+| no coupling, SNR of B (A at 17) | 17: 0.50 / 0.49 | 8: 0.56 / 0.50 | 4: 0.69 / 0.50 | 2: **0.80** / 0.50 |
+| A → B, SNR of both | 64: 0.70 / 0.70 | 17: 0.68 / 0.68 | 4: 0.58 / 0.58 | 2: 0.52 / 0.51 |
+| A → B, SNR of driver A (B at 70) | 17: 0.68 / 0.69 | 8: 0.64 / 0.67 | 4: **0.47** / 0.62 | 2: **0.25** / 0.56 |
+| A → B, share of each channel mixed into the other | 0: 0.68 / 0.68 | 0.2: 0.74 / 0.74 | 0.4: 0.77 / 0.77 | 0.8: 0.62 / 0.62 |
+| no coupling, mixed, SNR 17 and 4 | 0: 0.68 / 0.49 | 0.2: 0.70 / 0.50 | 0.4: 0.70 / 0.50 | 0.8: 0.60 / 0.50 |
+| A ⇄ B, strength back relative to forward | 0: 0.68 / 0.68 | 0.5: 0.55 / 0.55 | 0.75: 0.53 / 0.53 | 1: 0.50 / 0.50 |
+
+- **An SNR gap breaks plain dPTE early.** Between independent channels SNR
+  17 against 8 already gives 0.56, and a coupling whose driver sits at SNR 4
+  reads backwards on average. Time reversal cancelled the gap
+  in every cell and kept the true sign even with the driver at SNR 2.
+- **Low SNR on both channels breaks it late, by fading rather than
+  flipping.** At equal SNR the coupling shrank from 0.70 at SNR 64 to 0.52 at
+  SNR 2 and never reversed.
+- **Mixing alone made no time-reversed direction**, and here it did not
+  reverse a real coupling: moderate mixing even raised dPTE, and only at 0.8
+  did it fall below the unmixed value. This is at a half-cycle lag; the sweep
+  has no quarter-cycle cell. That needs enough bins: strong mixing
+  locks the phases tightly, and with a fixed 20 bins the segment test called
+  a mixed coupling backwards (see the bins bullet in
+  [Running a real analysis](analysis.md)).
+- **Coupling back cancels the direction smoothly.** At half strength back
+  the pair still reads A → B, at equal strength 0.5: dPTE reports the net
+  flow, and a balanced exchange looks like none.
+
+These are means. Whether a single recording's value is significant is the
+subject of [Running a real analysis](analysis.md), which compares the tests
+on the same kinds of recordings.
+
+→ [`breakdown_map.py`](https://github.com/patrk/pyPTE/blob/main/examples/breakdown_map.py)
+
 ## Unequal signal-to-noise ratio fabricates direction
 
 Two **completely independent** 10 Hz oscillators differing only in the
@@ -82,10 +122,13 @@ which oscillator leads in phase.
 Detuned symmetric pairs are significant against surrogates, too: 46 of 120
 in the same network.
 
-Near balance the direction is fragile: in the simulations summarised in
+Near balance the direction is fragile. In the simulations summarised in
 [#109](https://github.com/patrk/pyPTE/issues/109), a 5% change in one
-direction's strength moved plain dPTE by about 0.1 either way, and a 4:3
-bidirectional link read like a weak one-way link.
+direction's strength moved plain dPTE by about 0.1 either way. The Kuramoto
+pairs of the first section on this page do not show that jump: the mean moved by less than 0.02 between 0.9 and 1.1 times
+balance, but single 120 s recordings scattered by about ±0.05 around it, so
+one recording cannot tell a near-balanced link from a weak one-way one. In
+both, a 4:3 link read like a weak one-way link.
 
 Averaging `dPTE` over both orientations of a pair cannot detect this:
 `dPTE[i, j] + dPTE[j, i] = 1`, so that mean is 0.5 whatever the data. Judge a
